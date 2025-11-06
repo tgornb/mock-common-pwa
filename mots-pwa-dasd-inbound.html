@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดแดชบอร์ด - สถิตินักท่องเที่ยว</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide-icons@latest/dist/lucide.js"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+        body {
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 1.25rem; /* p-5 */
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            border: 1px solid #f1f5f9; /* border-gray-200/80 */
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .kpi-card {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+        }
+        .kpi-icon {
+            flex-shrink: 0;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        .kpi-value {
+            font-size: 1.875rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .kpi-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Header / Navigation Bar (Consistent) -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <a href="mots-pwa-home.html" class="flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                    <span class="text-xl font-bold text-gray-800">Common Data</span>
+                </a>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="mots-pwa-home.html" class="text-gray-600 hover:text-teal-500 transition-colors">หน้าหลัก</a>
+                    <a href="mots-pwa-dashboard.html" class="text-teal-500 font-semibold transition-colors">ค้นหาข้อมูล</a>
+                    <a href="#" class="text-gray-600 hover:text-teal-500 transition-colors">บทความ</a>
+                    <a href="mots-pwa-dev.html" class="text-gray-600 hover:text-teal-500 transition-colors">สำหรับนักพัฒนา</a>
+                </nav>
+                <div class="flex items-center space-x-2">
+                     <div class="hidden md:flex items-center space-x-2">
+                        <a href="mots-pwa-register.html" class="text-gray-600 hover:text-gray-900 px-4 py-2 rounded-lg transition-colors">เข้าสู่ระบบ</a>
+                        <a href="mots-pwa-register.html" class="bg-teal-500 text-white px-4 py-2 rounded-lg hover:bg-teal-600 transition-all shadow-sm">ลงทะเบียน</a>
+                    </div>
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+            <nav class="flex flex-col space-y-2">
+                 <a href="mots-pwa-home.html" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md">หน้าหลัก</a>
+                <a href="mots-pwa-dashboard.html" class="bg-teal-50 text-teal-600 p-2 rounded-md">ค้นหาข้อมูล</a>
+                <a href="#" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md">บทความ</a>
+                <a href="mots-pwa-dev.html" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md">สำหรับนักพัฒนา</a>
+                <hr class="my-2"/>
+                <a href="mots-pwa-register.html" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md">เข้าสู่ระบบ</a>
+                <a href="mots-pwa-register.html" class="bg-teal-500 text-white text-center p-2 rounded-lg hover:bg-teal-600 transition-all shadow-sm">ลงทะเบียน</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Dashboard Header & Filters -->
+        <section class="bg-white pt-8 pb-6 border-b border-gray-200">
+            <div class="container mx-auto px-4">
+                <!-- Breadcrumb -->
+                <nav class="text-sm mb-2">
+                    <a href="mots-pwa-dataexplore.html" class="text-gray-500 hover:text-teal-600">สำรวจแดชบอร์ด</a>
+                    <span class="text-gray-400 mx-2">/</span>
+                    <span class="text-gray-800 font-semibold">การเดินทาง</span>
+                </nav>
+                
+                <!-- Title -->
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">สถิตินักท่องเที่ยวชาวต่างชาติรายเดือน (แบบที่1: chart.js)</h1>
+                <p class="text-sm text-gray-500">ที่มา: สำนักงานตรวจคนเข้าเมือง (ข้อมูลปรับปรุง ณ วันที่ 1 มกราคม 2568)</p>
+                
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-4 mt-6 items-center">
+                    <div>
+                        <label for="date-start" class="text-xs font-medium text-gray-700">ข้อมูลเริ่มต้น</label>
+                        <input type="date" id="date-start" value="2024-01-01" class="text-sm rounded-lg border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                    </div>
+                     <div>
+                        <label for="date-end" class="text-xs font-medium text-gray-700">ข้อมูลล่าสุด</label>
+                        <input type="date" id="date-end" value="2025-01-01" class="text-sm rounded-lg border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                    </div>
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200">
+                        รีเซ็ต
+                    </button>
+                    <div class="flex-grow"></div>
+                    <div class="flex space-x-2">
+                         <button class="p-2 text-gray-500 bg-gray-100 rounded-lg hover:bg-gray-200" title="แชร์">
+                            <i data-lucide="share-2" class="w-5 h-5"></i>
+                        </button>
+                         <button class="p-2 text-gray-500 bg-gray-100 rounded-lg hover:bg-gray-200" title="บันทึก">
+                            <i data-lucide="bookmark" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <section class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Column 1: KPIs & Charts -->
+                <div class="lg:col-span-1 flex flex-col gap-6">
+                    
+                    <!-- KPI Cards -->
+                    <div class="card kpi-card">
+                        <div class="kpi-icon bg-teal-100 text-teal-600">
+                            <i data-lucide="plane"></i>
+                        </div>
+                        <div>
+                            <div class="kpi-value text-teal-600">77.5M</div>
+                            <div class="kpi-label">ด่านอากาศ</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card kpi-card">
+                        <div class="kpi-icon bg-sky-100 text-sky-600">
+                            <i data-lucide="truck"></i>
+                        </div>
+                        <div>
+                            <div class="kpi-value text-sky-600">27.3M</div>
+                            <div class="kpi-label">ด่านบก</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card kpi-card">
+                        <div class="kpi-icon bg-amber-100 text-amber-600">
+                            <i data-lucide="ship"></i>
+                        </div>
+                        <div>
+                            <div class="kpi-value text-amber-600">1.3M</div>
+                            <div class="kpi-label">ด่านน้ำ</div>
+                        </div>
+                    </div>
+
+                    <!-- Gender Chart -->
+                    <div class="card">
+                        <h3 class="font-bold text-lg mb-4">จำนวนนักท่องเที่ยวแยกตามเพศ</h3>
+                        <div class="chart-container" style="height: 150px;">
+                            <canvas id="genderBarChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Age Chart -->
+                    <div class="card">
+                        <h3 class="font-bold text-lg mb-4">จำนวนนักท่องเที่ยวแยกตามช่วงวัย</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="ageDonutChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Column 2 & 3: Main Charts & Map -->
+                <div class="lg:col-span-2 flex flex-col gap-6">
+
+                    <!-- Line Chart: Monthly Trend -->
+                    <div class="card lg:col-span-3">
+                        <h3 class="font-bold text-lg mb-4">จำนวนผู้โดยสารรายเดือน (ล้านคน)</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="monthlyTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart: Top 5 Countries -->
+                    <div class="card">
+                        <h3 class="font-bold text-lg mb-4">5 อันดับ สัญชาติผู้เดินทางเข้า</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="countriesBarChart"></canvas>
+                        </div>
+                    </div>
+                    
+                     <!-- Bar Chart: Top Ports -->
+                    <div class="card">
+                        <h3 class="font-bold text-lg mb-4">5 อันดับ ด่านที่เดินทางเข้า</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="portsBarChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Map Placeholder -->
+                    <div class="card lg:col-span-3">
+                         <h3 class="font-bold text-lg mb-4">ภาพรวมสถิติผู้เยี่ยมเยือนรายจังหวัด</h3>
+                        <div class="w-full h-[400px] bg-gray-200 rounded-lg flex items-center justify-center border border-gray-300">
+                            <p class="text-gray-500">Map Visualization Placeholder</p>
+                        </div>
+                    </div>
+
+                    <!-- Metadata Section -->
+                    <div class="card lg:col-span-3">
+                        <h3 class="font-bold text-lg mb-4">รายละเอียด</h3>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <p><strong>จัดทำโดย:</strong> ศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร สำนักงานปลัดกระทรวงการท่องเที่ยวและกีฬา</p>
+                            <p><strong>วันที่สร้าง:</strong> 29 มีนาคม 2568</p>
+                            <p><strong>คำอธิบาย:</strong> รายงานสถิติจำนวนผู้โดยสารชาวต่างชาติที่เดินทางเข้าประเทศไทยในทุกช่องทาง จำแนกตามรายเดือน สัญชาติ เพศ ช่วงวัย และด่านตรวจคนเข้าเมือง โดยข้อมูลนี้เป็นข้อมูลที่ประมวลผลจากฐานข้อมูลของสำนักงานตรวจคนเข้าเมือง</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Consistent) -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-12">
+            <div class="text-center text-sm text-gray-500">
+                &copy; 2025 Ministry of Tourism and Sports of Thailand. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Tooltip Callback Function
+        const tooltipTitleCallback = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                      return label.join(' ');
+                    } else {
+                      return label;
+                    }
+                }
+            }
+        };
+
+        // Chart Colors
+        const chartColors = {
+            teal: '#14b8a6',
+            sky: '#0ea5e9',
+            amber: '#f59e0b',
+            red: '#ef4444',
+            gray: '#6b7280'
+        };
+        
+        // 1. Monthly Trend Chart (Line)
+        const monthlyCtx = document.getElementById('monthlyTrendChart').getContext('2d');
+        new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan 2024', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [
+                    {
+                        label: 'ด่านอากาศ',
+                        data: [2.5, 2.8, 3.1, 3.0, 2.7, 2.9, 3.3, 3.2, 3.0, 3.4, 3.8, 4.1],
+                        borderColor: chartColors.teal,
+                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'ด่านบก',
+                        data: [1.2, 1.3, 1.5, 1.4, 1.3, 1.5, 1.6, 1.5, 1.4, 1.6, 1.8, 2.0],
+                        borderColor: chartColors.sky,
+                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    },
+                     {
+                        label: 'ด่านน้ำ',
+                        data: [0.1, 0.2, 0.1, 0.1, 0.2, 0.1, 0.1, 0.2, 0.1, 0.1, 0.2, 0.1],
+                        borderColor: chartColors.amber,
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipTitleCallback
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) { return value + 'M'; }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Age Donut Chart
+        const ageCtx = document.getElementById('ageDonutChart').getContext('2d');
+        new Chart(ageCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['0-17', '18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+                datasets: [{
+                    label: 'กลุ่มอายุ',
+                    data: [9.1, 11.2, 25.5, 19.5, 14.7, 13.2, 6.8],
+                    backgroundColor: [chartColors.teal, chartColors.sky, chartColors.amber, chartColors.red, '#6366f1', '#a855f7', chartColors.gray],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipTitleCallback,
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+        
+        // 3. Gender Bar Chart
+        const genderCtx = document.getElementById('genderBarChart').getContext('2d');
+        new Chart(genderCtx, {
+            type: 'bar',
+            data: {
+                labels: ['เพศ'],
+                datasets: [
+                    {
+                        label: 'ชาย',
+                        data: [56.7],
+                        backgroundColor: chartColors.sky,
+                    },
+                    {
+                        label: 'หญิง',
+                        data: [49.4],
+                        backgroundColor: chartColors.red,
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                 scales: {
+                    x: { stacked: true },
+                    y: { stacked: true }
+                },
+                plugins: {
+                    tooltip: tooltipTitleCallback,
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        
+        // 4. Countries Bar Chart
+        const countriesCtx = document.getElementById('countriesBarChart').getContext('2d');
+        new Chart(countriesCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Malaysia', 'China', 'Laos', 'India', 'Korea', 'Russia'],
+                datasets: [{
+                    label: 'จำนวน (ล้านคน)',
+                    data: [15.7, 15, 8.5, 6, 4.5, 3.9],
+                    backgroundColor: chartColors.teal,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipTitleCallback
+                }
+            }
+        });
+        
+        // 5. Ports Bar Chart
+        const portsCtx = document.getElementById('portsBarChart').getContext('2d');
+        
+        const wrappedPortLabels = [
+            ['ท่าอากาศยาน', 'สุวรรณภูมิ'],
+            ['ท่าอากาศยานดอนเมือง'],
+            ['ท่าอากาศยานภูเก็ต'],
+            ['ด่านสะเดา'],
+            ['ท่าอากาศยานเชียงใหม่']
+        ];
+        
+        new Chart(portsCtx, {
+            type: 'bar',
+            data: {
+                labels: wrappedPortLabels,
+                datasets: [{
+                    label: 'จำนวน (ล้านคน)',
+                    data: [47.1, 13.2, 12.4, 5.1, 3.8],
+                    backgroundColor: chartColors.sky,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipTitleCallback
+                }
+            }
+        });
+
+    </script>
+
+</body>
+</html>

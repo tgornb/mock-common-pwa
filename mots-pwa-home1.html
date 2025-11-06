@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage Mockup - Tourism & Sports Common Data</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/lucide-react.js"></script>
+    <script src="https://unpkg.com/lucide-icons@latest/dist/lucide.js"></script>
+
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            background-color: #f8fafc; /* Light gray background */
+        }
+
+        /* Hero section animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            animation: fadeInDown 1s ease-out forwards;
+        }
+        .hero-search {
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            opacity: 0; /* Start hidden for animation */
+        }
+
+        /* Card hover effect */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(to right, #14b8a6, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                    <span class="text-xl font-bold text-gray-800">Common Data</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="Primary">
+                    <a href="#" class="text-gray-600 hover:text-teal-500 transition-colors" data-i18n="nav.home">หน้าหลัก</a>
+                    <a href="mots-pwa-dashboard.html" class="text-gray-600 hover:text-teal-500 transition-colors" data-i18n="nav.search">ค้นหาข้อมูล</a>
+                    <a href="#" class="text-gray-600 hover:text-teal-500 transition-colors" data-i18n="nav.articles">บทความ</a>
+                    <a href="mots-pwa-dev.html" class="text-gray-600 hover:text-teal-500 transition-colors" data-i18n="nav.developers">สำหรับนักพัฒนา</a>
+                </nav>
+
+                <!-- Auth Buttons & Mobile Menu Toggle -->
+                <div class="flex items-center space-x-2">
+                    <!-- Language switcher (desktop) -->
+                    <div id="lang-switch" class="hidden md:flex items-center space-x-1 bg-gray-100 rounded-lg px-1 py-1">
+                        <button class="lang-btn text-sm px-2 py-1 rounded-md font-medium text-gray-700" data-lang="th" aria-label="Switch to Thai">TH</button>
+                        <span class="text-gray-300">|</span>
+                        <button class="lang-btn text-sm px-2 py-1 rounded-md font-medium text-gray-700" data-lang="en" aria-label="Switch to English">EN</button>
+                    </div>
+
+                    <div class="hidden md:flex items-center space-x-2">
+                        <a href="mots-pwa-register.html" class="text-gray-600 hover:text-gray-900 px-4 py-2 rounded-lg transition-colors" data-i18n="auth.login">เข้าสู่ระบบ</a>
+                        <a href="mots-pwa-register.html" class="bg-teal-500 text-white px-4 py-2 rounded-lg hover:bg-teal-600 transition-all shadow-sm" data-i18n="auth.register">ลงทะเบียน</a>
+                    </div>
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+            <!-- Mobile language switcher -->
+            <div class="flex items-center justify-end py-2">
+                <div class="flex items-center space-x-1 bg-gray-100 rounded-lg px-2 py-1">
+                    <button class="lang-btn-mobile text-sm px-2 py-1 rounded-md font-medium text-gray-700" data-lang="th">TH</button>
+                    <span class="text-gray-300">|</span>
+                    <button class="lang-btn-mobile text-sm px-2 py-1 rounded-md font-medium text-gray-700" data-lang="en">EN</button>
+                </div>
+            </div>
+            <nav class="flex flex-col space-y-2">
+                <a href="#" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md" data-i18n="nav.home">หน้าหลัก</a>
+                <a href="mots-pwa-dashboard.html" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md" data-i18n="nav.search">ค้นหาข้อมูล</a>
+                <a href="#" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md" data-i18n="nav.articles">บทความ</a>
+                <a href="mots-pwa-dev.html" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md" data-i18n="nav.developers">สำหรับนักพัฒนา</a>
+                <hr class="my-2"/>
+                <a href="mots-pwa-register.html" class="text-gray-600 hover:bg-gray-100 p-2 rounded-md" data-i18n="auth.login">เข้าสู่ระบบ</a>
+                <a href="mots-pwa-register.html" class="bg-teal-500 text-white text-center p-2 rounded-lg hover:bg-teal-600 transition-all shadow-sm" data-i18n="auth.register">ลงทะเบียน</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-white text-center pt-20">
+            <div class="absolute inset-0 bg-black opacity-50 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723a9ce6890?q=80&w=2070&auto=format&fit=crop" 
+                 alt="" 
+                 class="absolute inset-0 w-full h-full object-cover">
+            
+            <div class="relative z-20 px-4">
+                <h1 class="hero-title text-4xl md:text-6xl font-bold mb-4 tracking-tight" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                    ศูนย์กลางข้อมูล<span class="gradient-text">การท่องเที่ยวและกีฬา</span>
+                </h1>
+                <p class="hero-title text-lg md:text-xl max-w-2xl mx-auto mb-8" style="animation-delay: 0.2s; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                    ค้นหา สำรวจ และเชื่อมต่อข้อมูลที่หลากหลาย เพื่อขับเคลื่อนอนาคตของประเทศไทย
+                </p>
+                
+                <div class="hero-search max-w-2xl mx-auto">
+                    <div class="relative">
+                        <input type="text" placeholder="ค้นหาชุดข้อมูลที่คุณสนใจ เช่น แหล่งท่องเที่ยว, สถิตินักกีฬา..."
+                               class="w-full py-4 px-6 pr-16 rounded-full text-gray-800 focus:outline-none focus:ring-4 focus:ring-teal-500/50 shadow-lg">
+                        <button class="absolute top-1/2 right-3 -translate-y-1/2 bg-teal-500 text-white p-3 rounded-full hover:bg-teal-600 transition-all">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category/Shortcut Section -->
+        <section class="py-12 md:py-20 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                 <h2 class="text-3xl font-bold text-gray-800 mb-4">สำรวจข้อมูลตามหมวดหมู่</h2>
+                 <p class="text-gray-500 max-w-xl mx-auto mb-12">เข้าถึงข้อมูลที่คุณต้องการได้อย่างรวดเร็วผ่านหมวดหมู่ยอดนิยม</p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                    <!-- Category Card 1 -->
+                    <a href="#" class="card-hover group block bg-gray-50 p-6 rounded-2xl border border-gray-200/80 text-center">
+                        <div class="flex justify-center items-center h-16 w-16 mx-auto bg-teal-100/50 rounded-full mb-4 group-hover:bg-teal-100 transition-colors">
+                           <i data-lucide="map-pinned" class="w-8 h-8 text-teal-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg text-gray-800">แหล่งท่องเที่ยว</h3>
+                        <p class="text-sm text-gray-500 mt-1">อุทยาน, ชุมชน, วัด</p>
+                    </a>
+                    <!-- Category Card 2 -->
+                    <a href="#" class="card-hover group block bg-gray-50 p-6 rounded-2xl border border-gray-200/80 text-center">
+                         <div class="flex justify-center items-center h-16 w-16 mx-auto bg-sky-100/50 rounded-full mb-4 group-hover:bg-sky-100 transition-colors">
+                            <i data-lucide="trophy" class="w-8 h-8 text-sky-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg text-gray-800">ข้อมูลกีฬา</h3>
+                         <p class="text-sm text-gray-500 mt-1">สถิติ, การแข่งขัน</p>
+                    </a>
+                    <!-- Category Card 3 -->
+                    <a href="#" class="card-hover group block bg-gray-50 p-6 rounded-2xl border border-gray-200/80 text-center">
+                        <div class="flex justify-center items-center h-16 w-16 mx-auto bg-amber-100/50 rounded-full mb-4 group-hover:bg-amber-100 transition-colors">
+                           <i data-lucide="utensils-crossed" class="w-8 h-8 text-amber-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg text-gray-800">ร้านอาหารและที่พัก</h3>
+                         <p class="text-sm text-gray-500 mt-1">โรงแรม, ร้านอาหารแนะนำ</p>
+                    </a>
+                    <!-- Category Card 4 -->
+                    <a href="#" class="card-hover group block bg-gray-50 p-6 rounded-2xl border border-gray-200/80 text-center">
+                        <div class="flex justify-center items-center h-16 w-16 mx-auto bg-indigo-100/50 rounded-full mb-4 group-hover:bg-indigo-100 transition-colors">
+                           <i data-lucide="bar-chart-big" class="w-8 h-8 text-indigo-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg text-gray-800">ข้อมูลสถิติ</h3>
+                         <p class="text-sm text-gray-500 mt-1">จำนวนนักท่องเที่ยว</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlighted Datasets Section -->
+        <section class="py-12 md:py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">ชุดข้อมูลไฮไลท์</h2>
+                <p class="text-gray-500 max-w-xl mx-auto mb-12 text-center">ชุดข้อมูลที่น่าสนใจและมีการใช้งานบ่อยที่เราคัดสรรมาเพื่อคุณ</p>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Data Card 1 -->
+                    <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80">
+                        <img src="https://placehold.co/600x400/14b8a6/white?text=Dataset+Image" alt="Dataset Image" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-teal-500">แหล่งท่องเที่ยว</span>
+                            <h3 class="font-bold text-xl mt-2 mb-2 text-gray-800">ข้อมูลอุทยานแห่งชาติทั่วประเทศ</h3>
+                            <p class="text-gray-600 text-sm mb-4">ตำแหน่ง, สิ่งอำนวยความสะดวก, และข้อมูลการติดต่อของอุทยานแห่งชาติในประเทศไทย</p>
+                            <a href="#" class="font-semibold text-teal-600 hover:text-teal-700">ดูรายละเอียด →</a>
+                        </div>
+                    </div>
+                     <!-- Data Card 2 -->
+                    <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80">
+                        <img src="https://placehold.co/600x400/0ea5e9/white?text=Dataset+Image" alt="Dataset Image" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                           <span class="text-xs font-semibold uppercase text-sky-500">กีฬา</span>
+                            <h3 class="font-bold text-xl mt-2 mb-2 text-gray-800">สถิตินักกีฬาไทยในระดับนานาชาติ</h3>
+                            <p class="text-gray-600 text-sm mb-4">ข้อมูลการเข้าร่วมและผลการแข่งขันของนักกีฬาทีมชาติไทยในรายการต่างๆ</p>
+                            <a href="#" class="font-semibold text-sky-600 hover:text-sky-700">ดูรายละเอียด →</a>
+                        </div>
+                    </div>
+                     <!-- Data Card 3 -->
+                    <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80">
+                        <img src="https://placehold.co/600x400/f59e0b/white?text=Dataset+Image" alt="Dataset Image" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                             <span class="text-xs font-semibold uppercase text-amber-500">สถิติ</span>
+                            <h3 class="font-bold text-xl mt-2 mb-2 text-gray-800">จำนวนนักท่องเที่ยวรายจังหวัด (2567)</h3>
+                            <p class="text-gray-600 text-sm mb-4">ข้อมูลจำนวนนักท่องเที่ยวที่เดินทางเข้าในแต่ละจังหวัด จำแนกตามสัญชาติ</p>
+                            <a href="#" class="font-semibold text-amber-600 hover:text-amber-700">ดูรายละเอียด →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- For Developers Section -->
+        <section class="bg-white">
+            <div class="container mx-auto px-4 py-12 md:py-20">
+                <div class="bg-gray-800 text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-6 md:mb-0 md:pr-10 text-center md:text-left">
+                        <h2 class="text-3xl font-bold mb-2">สำหรับนักพัฒนา</h2>
+                        <p class="text-gray-300 max-w-lg">นำข้อมูลของเราไปต่อยอดและสร้างสรรค์นวัตกรรมใหม่ๆ ผ่าน Public API ที่ใช้งานง่ายและมีเอกสารครบถ้วน</p>
+                    </div>
+                    <a href="#" class="bg-teal-500 text-white font-bold px-8 py-3 rounded-lg hover:bg-teal-600 transition-all shadow-lg flex-shrink-0">
+                        ดูเอกสาร API
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div class="col-span-1 md:col-span-2">
+                    <h4 class="font-bold text-lg mb-4">Tourism & Sports Common Data</h4>
+                    <p class="text-gray-400">แพลตฟอร์มกลางสำหรับข้อมูลด้านการท่องเที่ยวและกีฬาของประเทศไทย</p>
+                </div>
+                <!-- Links -->
+                <div>
+                    <h5 class="font-semibold mb-4">ลิงก์ด่วน</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">เกี่ยวกับเรา</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">ติดต่อเรา</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">ข้อตกลงการใช้งาน</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">นโยบายความเป็นส่วนตัว</a></li>
+                    </ul>
+                </div>
+                <!-- Social -->
+                 <div>
+                    <h5 class="font-semibold mb-4">ติดตามเรา</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-sm text-gray-500">
+                &copy; 2025 Ministry of Tourism and Sports of Thailand. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Change header background on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // --- Simple i18n for nav (TH/EN) ---
+        const translations = {
+            en: {
+                'nav.home': 'Home',
+                'nav.search': 'Search',
+                'nav.articles': 'Articles',
+                'nav.developers': 'Developers',
+                'auth.login': 'Log in',
+                'auth.register': 'Sign up'
+            },
+            th: {
+                'nav.home': 'หน้าหลัก',
+                'nav.search': 'ค้นหาข้อมูล',
+                'nav.articles': 'บทความ',
+                'nav.developers': 'สำหรับนักพัฒนา',
+                'auth.login': 'เข้าสู่ระบบ',
+                'auth.register': 'ลงทะเบียน'
+            }
+        };
+
+        function applyTranslations(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (!key) return;
+                const txt = (translations[lang] && translations[lang][key]) || key;
+                el.textContent = txt;
+            });
+            // update active state for desktop buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('bg-teal-500', btn.getAttribute('data-lang') === lang);
+                btn.classList.toggle('text-white', btn.getAttribute('data-lang') === lang);
+            });
+            // mobile buttons
+            document.querySelectorAll('.lang-btn-mobile').forEach(btn => {
+                btn.classList.toggle('bg-teal-500', btn.getAttribute('data-lang') === lang);
+                btn.classList.toggle('text-white', btn.getAttribute('data-lang') === lang);
+            });
+        }
+
+        function setLanguage(lang) {
+            if (!translations[lang]) lang = 'th';
+            localStorage.setItem('siteLang', lang);
+            applyTranslations(lang);
+        }
+
+        // hook up language buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+        });
+        document.querySelectorAll('.lang-btn-mobile').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+        });
+
+        // initialize language on load
+        const savedLang = localStorage.getItem('siteLang');
+        const browserLang = (navigator.language || navigator.userLanguage || 'th').startsWith('en') ? 'en' : 'th';
+        setLanguage(savedLang || browserLang);
+    </script>
+
+</body>
+</html>

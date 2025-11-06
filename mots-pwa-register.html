@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสมาชิก - Tourism & Sports Common Data</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide-icons@latest/dist/lucide.js"></script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            background-color: #f8fafc; /* bg-slate-50 */
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+        
+        /* Tab styling */
+        .tab-active {
+            color: #14b8a6; /* text-teal-500 */
+            border-bottom-color: #14b8a6;
+            font-weight: 600;
+        }
+
+        /* Social Login Button Icons */
+        .google-icon {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48"><path fill="%23FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="%23FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="%234CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.223 0-9.657-3.356-11.303-7.918l-6.573 4.82C9.655 39.579 16.318 44 24 44z"></path><path fill="%231976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C42.022 35.244 44 30.023 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .facebook-icon {
+             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%231877F2"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Navigation Bar -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                    <span class="text-xl font-bold text-gray-800">Common Data</span>
+                </a>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="mots-pwa-home.html" class="text-gray-600 hover:text-teal-500 transition-colors">หน้าหลัก</a>
+                    <a href="mots-pwa-dashboard.html" class="text-gray-600 hover:text-teal-500 transition-colors">ค้นหาข้อมูล</a>
+                    <a href="#" class="text-gray-600 hover:text-teal-500 transition-colors">บทความ</a>
+                    <a href="mots-pwa-dev.html" class="text-gray-600 hover:text-teal-500 transition-colors">สำหรับนักพัฒนา</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center py-12 px-4">
+        <div class="w-full max-w-md mx-auto fade-in-up">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200/80 p-8">
+                
+                <!-- Tabs -->
+                <div class="flex border-b-2 border-gray-200 mb-6">
+                    <button id="login-tab" class="w-1/2 py-3 text-center text-gray-500 border-b-2 border-transparent transition-colors duration-300 tab-active">
+                        เข้าสู่ระบบ
+                    </button>
+                    <button id="register-tab" class="w-1/2 py-3 text-center text-gray-500 border-b-2 border-transparent transition-colors duration-300">
+                        ลงทะเบียน
+                    </button>
+                </div>
+
+                <!-- Forms Container -->
+                <div>
+                    <!-- Login Form -->
+                    <div id="login-form">
+                        <form class="space-y-6" action="#" method="POST">
+                            <div>
+                                <label for="login-email" class="text-sm font-medium text-gray-700">อีเมล</label>
+                                <div class="mt-1 relative">
+                                    <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                    <input id="login-email" name="email" type="email" autocomplete="email" required class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center">
+                                    <label for="login-password" class="text-sm font-medium text-gray-700">รหัสผ่าน</label>
+                                    <a href="#" class="text-sm text-teal-600 hover:underline">ลืมรหัสผ่าน?</a>
+                                </div>
+                                <div class="mt-1 relative">
+                                    <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                    <input id="login-password" name="password" type="password" autocomplete="current-password" required class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="••••••••">
+                                </div>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-base font-semibold text-white bg-teal-500 hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-transform transform hover:scale-105">
+                                    เข้าสู่ระบบ
+                                </button>
+                            </div>
+                        </form>
+                        <p class="mt-6 text-center text-sm text-gray-600">
+                            ยังไม่มีบัญชี? <a href="#" id="switch-to-register" class="font-medium text-teal-600 hover:underline">ลงทะเบียนที่นี่</a>
+                        </p>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form" class="hidden">
+                         <form class="space-y-6" action="#" method="POST">
+                            <div>
+                                <label for="register-email" class="text-sm font-medium text-gray-700">อีเมล</label>
+                                <div class="mt-1 relative">
+                                    <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                    <input id="register-email" name="email" type="email" required class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="register-password" class="text-sm font-medium text-gray-700">สร้างรหัสผ่าน</label>
+                                <div class="mt-1 relative">
+                                    <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                    <input id="register-password" name="password" type="password" required class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="สร้างรหัสผ่านอย่างน้อย 8 ตัว">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="confirm-password" class="text-sm font-medium text-gray-700">ยืนยันรหัสผ่าน</label>
+                                <div class="mt-1 relative">
+                                    <i data-lucide="key-round" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                    <input id="confirm-password" name="confirm-password" type="password" required class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="ยืนยันรหัสผ่านอีกครั้ง">
+                                </div>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-base font-semibold text-white bg-teal-500 hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-transform transform hover:scale-105">
+                                    สร้างบัญชี
+                                </button>
+                            </div>
+                        </form>
+                         <p class="mt-6 text-center text-sm text-gray-600">
+                            มีบัญชีอยู่แล้ว? <a href="#" id="switch-to-login" class="font-medium text-teal-600 hover:underline">เข้าสู่ระบบที่นี่</a>
+                        </p>
+                    </div>
+
+                    <!-- Divider and Social Logins -->
+                    <div class="mt-6">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-2 bg-white text-gray-500">หรือดำเนินการต่อด้วย</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <div>
+                                <a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                    <span class="sr-only">Sign in with Google</span>
+                                    <span class="w-5 h-5 google-icon" aria-hidden="true"></span>
+                                    <span class="ml-2">Google</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                    <span class="sr-only">Sign in with Facebook</span>
+                                    <span class="w-5 h-5 facebook-icon" aria-hidden="true"></span>
+                                    <span class="ml-2">Facebook</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                             <a href="#" class="w-full inline-flex justify-center items-center py-2 px-4 border border-green-300 rounded-lg shadow-sm bg-green-50 text-sm font-medium text-green-700 hover:bg-green-100">
+                                <i data-lucide="contact" class="w-5 h-5 mr-2"></i>
+                                <span>เข้าสู่ระบบด้วย ThaiD</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <script>
+        lucide.createIcons();
+        
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const switchToRegisterLink = document.getElementById('switch-to-register');
+        const switchToLoginLink = document.getElementById('switch-to-login');
+
+        function showLoginForm() {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            loginTab.classList.add('tab-active');
+            registerTab.classList.remove('tab-active');
+        }
+
+        function showRegisterForm() {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            loginTab.classList.remove('tab-active');
+            registerTab.classList.add('tab-active');
+        }
+
+        loginTab.addEventListener('click', showLoginForm);
+        switchToLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        registerTab.addEventListener('click', showRegisterForm);
+        switchToRegisterLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegisterForm();
+        });
+    </script>
+</body>
+</html>
